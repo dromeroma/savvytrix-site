@@ -43,4 +43,17 @@ export class HeroComponent {
       ctaLabel: h?.ctaLabel || HERO.ctaLabel,
     };
   });
+  /** Solo con calificación real de Google; sin ella no se muestra nada. */
+  readonly reviews = computed(() => {
+    const r = this.data.reviews();
+    return r?.rating ? { rating: r.rating, count: r.count ?? r.items.length } : null;
+  });
+  readonly five = [1, 2, 3, 4, 5];
+
+  fmt(n: number): string {
+    return n.toFixed(1).replace('.', ',');
+  }
+  round(n: number): number {
+    return Math.round(n);
+  }
 }

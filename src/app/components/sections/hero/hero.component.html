@@ -7,6 +7,18 @@
   <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-6 sm:py-8 w-full flex-1 flex items-center" @heroEnter>
     <div class="max-w-4xl mx-auto text-center w-full">
 
+      <!-- Calificación real de Google (panel → Reseñas): el alto se reserva para que el hero no salte al llegar los datos -->
+      <div class="hero-anim mb-5 sm:mb-6 [@media(max-height:700px)]:mb-3 min-h-10 flex justify-center">
+        @if (reviews(); as r) {
+          <a href="#resenas" class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[var(--color-accent)]" [attr.aria-label]="'Ver reseñas: ' + fmt(r.rating) + ' de 5 en Google'">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4.1H24v7.6h12.1c-.2 2-1.6 5-4.6 7l7.1 5.5c4.2-3.9 6.5-9.6 6.5-16z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-1.9 1.3-4.4 2.2-7.5 2.2-5.8 0-10.6-3.8-12.4-9.1l-7.3 5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.2c-.5-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2l-7.3-5.7C2.8 17.1 2 20.5 2 24s.8 6.9 2.3 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c4.1 0 6.9 1.8 8.5 3.3l6.2-6.1C35 4.5 30 2 24 2 15.4 2 7.9 7 4.3 14.1l7.3 5.7c1.8-5.3 6.6-9.1 12.4-9.1z"/></svg>
+            <span>{{ fmt(r.rating) }}</span>
+            <span class="flex gap-0.5 text-[#fbbc04]">@for (s of five; track s) { <svg width="14" height="14" viewBox="0 0 24 24" [attr.fill]="s <= round(r.rating) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg> }</span>
+            <span class="font-normal text-[var(--color-text-muted)]">{{ r.count }} {{ r.count === 1 ? 'reseña' : 'reseñas' }} en Google</span>
+          </a>
+        }
+      </div>
+
       <h1 class="hero-anim text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl [@media(max-height:700px)]:lg:text-5xl font-bold tracking-tight text-[var(--color-text)] leading-[1.15]">
         {{ hero().titleTop }} <br class="hidden sm:block">
         <span class="text-[var(--color-accent)]">{{ hero().titleMain }}</span>
