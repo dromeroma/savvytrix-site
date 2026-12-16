@@ -31,11 +31,12 @@ interface Product {
         </p>
       </div>
 
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <!-- Disponible -->
+      <div class="max-w-6xl mx-auto">
+        <!-- Disponibles: uno al lado del otro -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @for (p of available; track p.name) {
           <a [href]="p.url" target="_blank" rel="noopener"
-            class="group lg:col-span-3 flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[var(--color-accent)]">
+            class="group flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[var(--color-accent)]">
             <div class="aspect-[16/10] overflow-hidden border-b border-[var(--color-border)]">
               <img [src]="p.img" [alt]="p.name" width="960" height="600" loading="lazy"
                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
@@ -56,9 +57,11 @@ interface Product {
             </div>
           </a>
         }
+        </div>
 
         <!-- Próximamente -->
-        <div class="lg:col-span-2 grid grid-cols-1 gap-6">
+        @if (upcoming.length) {
+        <div class="mt-6 grid grid-cols-1 gap-6">
           @for (p of upcoming; track p.name) {
             <div class="flex flex-col rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
               <div class="flex items-center gap-3">
@@ -67,7 +70,7 @@ interface Product {
               </div>
               <p class="mt-1 text-sm font-semibold text-[var(--color-accent)]">{{ p.tagline }}</p>
               <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ p.text }}</p>
-              <ul class="mt-3 space-y-1.5">
+              <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
                 @for (pt of p.points; track pt) {
                   <li class="flex gap-2 text-sm text-[var(--color-text)]"><span class="text-[var(--color-accent)]">&#8226;</span>{{ pt }}</li>
                 }
@@ -77,6 +80,7 @@ interface Product {
             </div>
           }
         </div>
+        }
       </div>
     </app-section-wrapper>
   `,
@@ -94,12 +98,14 @@ export class ProductsComponent {
       img: 'clients/savvypos.webp',
     },
     {
-      name: 'SavvyWISP',
-      tagline: 'Administración para empresas de internet (ISP)',
-      text: 'Para proveedores de internet que quieren tener su operación en orden, en un solo sistema.',
-      points: ['Clientes, planes y contratos', 'Facturación mensual', 'Soporte y seguimiento de casos'],
-      status: 'pronto',
-      wa: `${WHATSAPP_URL}?text=${encodeURIComponent('Hola, tengo una empresa de internet y quiero saber cuándo sale SavvyWISP.')}`,
+      name: 'Savvy Wisp',
+      tagline: 'Software para empresas de internet (ISP y WISP)',
+      text: 'Factura, cobra, corta y reconecta en un solo sistema: une tus clientes, tu dinero, tus MikroTik y tu fibra.',
+      points: ['Facturación automática', 'Pagos en línea y conciliación', 'Cortes y reconexión por mora', 'MikroTik y fibra GPON', 'Portal para tus clientes', 'Tu logo, tus colores y tu dominio'],
+      status: 'disponible',
+      url: 'https://wisp.savvytrix.com/',
+      host: 'wisp.savvytrix.com',
+      img: 'clients/savvywisp.webp',
     },
     {
       name: 'SavvyPay',
