@@ -56,6 +56,7 @@ export const LINES: Line[] = [
       'Fiado y clientes con historial y saldo',
       'Seguimiento de servicio técnico con número de guía',
       'Reportes para saber si el negocio gana o pierde',
+      'Savvy Wisp: facturación, cobro y red para empresas de internet',
       'Ajustes a la medida de tu proceso',
     ],
     result: 'Control y tranquilidad, estés o no en el negocio.',
@@ -457,7 +458,7 @@ export const NICHES: Niche[] = [
   {
     slug: 'empresas-de-internet',
     name: 'Empresas de internet y telecomunicaciones',
-    short: 'Página empresarial con planes, cobertura, test de velocidad, pago de factura y PQR.',
+    short: 'Página empresarial y Savvy Wisp: facturación, cobro, cortes y red en un solo sistema.',
     seoTitle: 'Página web para empresas de internet y proveedores de fibra óptica | Savvytrix',
     seoDescription: 'Páginas empresariales para proveedores de internet: planes, cobertura, test de velocidad, pago de factura, PQR y normatividad, con contacto por WhatsApp.',
     headline: 'Que tus clientes contraten, paguen y te encuentren sin llamar',
@@ -472,8 +473,9 @@ export const NICHES: Niche[] = [
       { title: 'Test de velocidad', text: 'El usuario mide su conexión desde tu propia página.' },
       { title: 'Pago de factura y PQR', text: 'Accesos directos para pagar y radicar peticiones, quejas y reclamos.' },
       { title: 'Normatividad y confianza', text: 'Información al usuario, políticas y datos de la empresa siempre a la vista.' },
+      { title: 'Savvy Wisp', text: 'Nuestro sistema para ISP: factura cada mes, cobra en línea, corta y reconecta solo, y vigila MikroTik y fibra.' },
     ],
-    lines: ['presencia'],
+    lines: ['presencia', 'operacion'],
     caseStudy: {
       client: 'SIR Telecomunicaciones',
       place: 'Córdoba',
@@ -496,6 +498,7 @@ export const NICHES: Niche[] = [
       { q: '¿Se puede conectar con mi pasarela de pagos?', a: 'Sí. Enlazamos el botón de pago con la plataforma que ya usas para recaudar.' },
       { q: '¿Puedo cambiar los planes yo mismo?', a: 'Sí, o nos escribes y los actualizamos dentro de tu mensualidad.' },
       { q: '¿Incluye las páginas de normatividad?', a: 'Sí. Organizamos la información al usuario y las políticas que nos entregues.' },
+      { q: '¿Tienen sistema para cobrar y administrar la red?', a: 'Sí: Savvy Wisp. Facturación mensual, pagos en línea, cortes y reconexión por mora, MikroTik y fibra GPON. Míralo en wisp.savvytrix.com.' },
     ],
     need: 'Página web para mi negocio',
     waMessage: 'Hola, tengo una empresa de internet / telecomunicaciones y quiero cotizar una página con Savvytrix.',
@@ -515,6 +518,7 @@ export const NICHES: Niche[] = [
     ],
     solutions: [
       { title: 'SavvyPOS', text: 'Ventas, caja, inventario y fiado. Funciona aunque se vaya el internet.' },
+      { title: 'Savvy Wisp', text: 'Para empresas de internet: facturación, cobro, cortes y red en un solo sistema.' },
       { title: 'Servicio técnico con guía', text: 'Cada orden con número de guía para que el cliente consulte su estado.' },
       { title: 'Reportes para decidir', text: 'Ventas, productos que más se mueven y utilidad, sin hacer cuentas.' },
       { title: 'Ajustes a la medida', text: 'Adaptamos el sistema a tu proceso: lo cotizamos después de conocer tu negocio.' },

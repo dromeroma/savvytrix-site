@@ -29,6 +29,7 @@ export class FooterComponent {
     { label: 'Empresas de internet', href: '/soluciones/empresas-de-internet' },
     { label: 'Software para negocios', href: '/soluciones/software-para-negocios' },
     { label: 'SavvyPOS', href: 'https://savvypos.com/' },
+    { label: 'Savvy Wisp', href: 'https://wisp.savvytrix.com/' },
   ];
 
   readonly serviceLinks = [

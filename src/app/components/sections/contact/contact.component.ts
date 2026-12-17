@@ -25,6 +25,7 @@ export class ContactComponent implements OnInit {
     'Tienda en línea',
     'Aparecer en Google en mi ciudad',
     'Sistema de ventas (SavvyPOS)',
+    'Sistema para empresa de internet (Savvy Wisp)',
     'Software o sistema a la medida',
     'Auditoría gratis de mi negocio en Google',
     'Algo más sencillo / otro',
