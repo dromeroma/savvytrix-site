@@ -1,118 +1,116 @@
-<!-- 1. HERO -->
+<!-- 1. HERO: el texto a la izquierda y una foto real a la derecha -->
 <section id="hero" class="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32 pb-16 lg:pb-24">
-  <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-hero-gradient-from)] to-[var(--color-hero-gradient-to)] pointer-events-none" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
-    <div class="text-center lg:text-left">
-      <p class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-1.5 text-sm font-semibold text-[var(--color-text)] shadow-sm">
-        <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
-        {{ hero().eyebrow }}
-      </p>
-      <h1 class="mt-6 text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[var(--color-text)] leading-[1.1] text-balance">
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-sm font-medium text-[var(--color-text-muted)]">{{ hero().eyebrow }}</p>
+      <h1 class="tech-display mt-5 text-[2.5rem] sm:text-5xl xl:text-[3.75rem] text-[var(--color-text)] text-balance">
         {{ hero().titleTop }}
-        <span class="block mt-2 text-[var(--color-accent)]">{{ hero().titleMain }}</span>
+        <span class="block mt-3 text-[var(--color-text-muted)]">{{ hero().titleMain }}</span>
       </h1>
-      <p class="mt-6 text-base sm:text-lg lg:text-xl text-[var(--color-text-muted)] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+      <p class="mt-7 text-lg text-[var(--color-text-muted)] max-w-xl leading-relaxed">
         {{ hero().subtitle }}
       </p>
-      <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
         <app-button variant="whatsapp" size="lg" [href]="cta.waUrl()" target="_blank">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path [attr.d]="waPath"/></svg>
           Escribir por WhatsApp
         </app-button>
         <app-button variant="outline" size="lg" href="#planes">{{ hero().ctaLabel }}</app-button>
       </div>
-      <p class="mt-6 text-sm text-[var(--color-text-muted)]">
-        Atención remota, por videollamada o por llamada. Planes desde $25.000 al mes.
-      </p>
+      <dl class="mt-12 hidden sm:grid grid-cols-3 max-w-xl border-t border-[var(--color-border)] pt-6 text-sm">
+        <div class="pr-4">
+          <dt class="text-[var(--color-text-muted)]">Planes desde</dt>
+          <dd class="mt-1 font-semibold text-[var(--color-text)]">$25.000 al mes</dd>
+        </div>
+        <div class="border-l border-[var(--color-border)] px-4">
+          <dt class="text-[var(--color-text-muted)]">Atención</dt>
+          <dd class="mt-1 font-semibold text-[var(--color-text)]">Remota y por llamada</dd>
+        </div>
+        <div class="border-l border-[var(--color-border)] pl-4">
+          <dt class="text-[var(--color-text-muted)]">Canal</dt>
+          <dd class="mt-1 font-semibold text-[var(--color-text)]">WhatsApp</dd>
+        </div>
+      </dl>
     </div>
 
-    <!-- Ilustración: así se siente tener la tecnología al día -->
-    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
-      <div class="absolute -inset-6 rounded-[2.5rem] bg-[var(--color-accent)]/10 blur-2xl"></div>
-      <div class="relative rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6 shadow-xl">
-        <div class="flex items-center justify-between">
-          <p class="text-sm font-semibold text-[var(--color-text)]">Tu tecnología</p>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)]/12 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
-            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-60 motion-safe:animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]"></span></span>
-            Todo funcionando
+    <div class="lg:col-span-6">
+      <figure class="relative overflow-hidden rounded-[2rem] bg-[var(--color-bg-alt)] aspect-[4/3] lg:aspect-[4/5]">
+        <img [src]="img('hero', 760, 950)" [attr.srcset]="srcset('hero', 760, 950)" width="760" height="950"
+          alt="Escritorio con computador encendido en una oficina en penumbra"
+          fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true"></div>
+        <figcaption class="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7 flex items-center gap-3 rounded-2xl bg-black/45 px-4 py-3 text-white backdrop-blur-md ring-1 ring-white/15">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
           </span>
-        </div>
-        <ul class="mt-5 space-y-3">
-          @for (s of status; track s.label) {
-            <li class="flex items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"><app-tech-icon [name]="s.icon" [size]="20" /></span>
-              <span class="flex-1 text-sm font-medium text-[var(--color-text)]">{{ s.label }}</span>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent)]">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                {{ s.state }}
-              </span>
-            </li>
-          }
-        </ul>
-        <div class="mt-5 flex items-center gap-3 rounded-2xl bg-[var(--color-bg-alt)] px-4 py-3">
-          <span class="grid h-9 w-9 place-items-center rounded-full bg-[#25D366] text-white">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
-          </span>
-          <p class="text-xs leading-snug text-[var(--color-text-muted)]"><span class="font-semibold text-[var(--color-text)]">¿Algo falla?</span> Escríbenos y lo revisamos en remoto.</p>
-        </div>
-      </div>
+          <span class="text-sm leading-snug"><span class="font-semibold">¿Algo falla?&nbsp;</span><span class="text-white/80">Escríbenos y lo revisamos en remoto.</span></span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- 2. ¿TE PASA ESTO? -->
 <app-section-wrapper sectionId="problemas">
-  <div class="text-center mb-12">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">¿Te pasa esto?</p>
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
-      Cuando la tecnología falla, todo se detiene.
-    </h2>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    @for (it of pains; track it.problem) {
-      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
-        <p class="flex items-start gap-3 text-[var(--color-text-muted)]">
-          <svg class="w-5 h-5 mt-0.5 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18 18 6M6 6l12 12"/></svg>
-          <span>{{ it.problem }}</span>
-        </p>
-        <p class="mt-4 flex items-start gap-3 font-semibold text-[var(--color-text)]">
-          <svg class="w-5 h-5 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>{{ it.solution }}</span>
-        </p>
-      </div>
-    }
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] text-balance">¿Te pasa esto?</h2>
+      <p class="mt-5 text-lg text-[var(--color-text-muted)] leading-relaxed max-w-md">
+        Cuando la tecnología falla, todo se detiene: el trabajo, las ventas y la tranquilidad. Esto es lo que más nos piden resolver.
+      </p>
+    </div>
+    <ul class="lg:col-span-7 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+      @for (it of pains; track it.problem) {
+        <li class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-8 py-6">
+          <p class="text-lg font-semibold text-[var(--color-text)] leading-snug">{{ it.problem }}</p>
+          <p class="text-[var(--color-text-muted)] leading-relaxed">{{ it.solution }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </app-section-wrapper>
 
-<!-- 3. SERVICIOS -->
+<!-- 3. SERVICIOS: mosaico de fotos reales + lista del resto -->
 <app-section-wrapper sectionId="servicios" extraClass="py-20 lg:py-28 bg-[var(--color-bg-alt)]">
-  <div class="text-center mb-12">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Servicios</p>
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+    <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] max-w-2xl text-balance">
       Todo lo técnico, en un solo lugar.
     </h2>
-    <p class="mt-4 text-[var(--color-text-muted)] max-w-2xl mx-auto text-balance">
+    <p class="text-lg text-[var(--color-text-muted)] max-w-md leading-relaxed">
       Un solo contacto para tus computadores, tu internet, tus cámaras y tus equipos. Todo en remoto, por videollamada o por llamada.
     </p>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-    @for (s of services; track s.title) {
-      <div class="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-lg">
-        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--color-accent)]/10 text-[var(--color-accent)] transition-colors group-hover:bg-[var(--color-accent)] group-hover:text-white">
-          <app-tech-icon [name]="s.icon" />
-        </span>
-        <h3 class="mt-5 text-lg font-bold text-[var(--color-text)] leading-snug">{{ s.title }}</h3>
-        <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ s.text }}</p>
-      </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[15.5rem] gap-4">
+    @for (t of tiles; track t.title) {
+      <article class="group relative overflow-hidden rounded-[1.5rem] bg-neutral-900 min-h-[16rem]" [class]="t.span">
+        <img [src]="img(t.photo, t.w, t.h)" [attr.srcset]="srcset(t.photo, t.w, t.h)" [width]="t.w" [height]="t.h"
+          [alt]="t.alt" loading="lazy" decoding="async"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/5" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0" [class]="t.big ? 'p-6 lg:p-8' : 'p-6'">
+          <h3 class="font-semibold tracking-tight text-white leading-snug" [class]="t.big ? 'text-2xl lg:text-3xl' : 'text-xl'">{{ t.title }}</h3>
+          <p class="mt-2 text-sm text-white/75 leading-relaxed max-w-md">{{ t.text }}</p>
+        </div>
+      </article>
     }
-    <a href="#cotizar" class="flex flex-col justify-center rounded-2xl border-2 border-dashed border-[var(--color-accent)]/40 p-6 text-center transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5">
-      <p class="text-lg font-bold text-[var(--color-text)]">¿No ves lo que necesitas?</p>
-      <p class="mt-2 text-sm text-[var(--color-text-muted)]">Cuéntanos qué pasa y te decimos si te podemos ayudar.</p>
-      <p class="mt-4 text-sm font-semibold text-[var(--color-accent)]">Escribirnos &rarr;</p>
-    </a>
   </div>
+
+  <ul class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-[var(--color-border)]">
+    @for (s of moreServices; track s.title) {
+      <li class="flex gap-4 border-b border-[var(--color-border)] py-6 lg:border-b-0">
+        <span class="mt-0.5 shrink-0 text-[var(--color-accent)]"><app-tech-icon [name]="s.icon" [size]="22" /></span>
+        <div>
+          <h3 class="font-semibold text-[var(--color-text)]">{{ s.title }}</h3>
+          <p class="mt-1.5 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ s.text }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+  <p class="mt-8 text-[var(--color-text-muted)]">
+    ¿No ves lo que necesitas? <a href="#cotizar" class="font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">Cuéntanos qué pasa</a> y te decimos si te podemos ayudar.
+  </p>
 </app-section-wrapper>
 
 <!-- 4. PLANES DE MEMBRESÍA (estrella) -->
@@ -120,85 +118,90 @@
 
 <!-- 5. POR QUÉ UN PLAN -->
 <app-section-wrapper sectionId="por-que-un-plan">
-  <div class="text-center mb-12">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Por qué un plan</p>
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
-      Sale más barato prevenir que reparar.
-    </h2>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    @for (b of benefits; track b.title) {
-      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
-        <span class="grid h-11 w-11 place-items-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"><app-tech-icon [name]="b.icon" [size]="22" /></span>
-        <h3 class="mt-4 text-lg font-bold text-[var(--color-text)]">{{ b.title }}</h3>
-        <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ b.text }}</p>
-      </div>
-    }
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <figure class="lg:col-span-5 relative overflow-hidden rounded-[2rem] bg-[var(--color-bg-alt)] aspect-[4/3] lg:aspect-[4/5]">
+      <img [src]="img('call', 620, 775)" [attr.srcset]="srcset('call', 620, 775)" width="620" height="775"
+        alt="Mujer resolviendo una duda por teléfono frente a su computador portátil" loading="lazy" decoding="async"
+        class="absolute inset-0 h-full w-full object-cover" />
+    </figure>
+    <div class="lg:col-span-7">
+      <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] text-balance">
+        Sale más barato prevenir que reparar.
+      </h2>
+      <p class="mt-5 text-lg text-[var(--color-text-muted)] leading-relaxed max-w-xl">
+        Con un plan no esperas a que algo se dañe para buscar ayuda: tienes a alguien pendiente de tus equipos todo el mes.
+      </p>
+      <dl class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-10 border-t border-[var(--color-border)]">
+        @for (b of benefits; track b.title) {
+          <div class="border-b border-[var(--color-border)] py-6">
+            <dt class="flex items-center gap-3 font-semibold text-[var(--color-text)]">
+              <span class="text-[var(--color-accent)]"><app-tech-icon [name]="b.icon" [size]="20" /></span>{{ b.title }}
+            </dt>
+            <dd class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ b.text }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
   </div>
 </app-section-wrapper>
 
-<!-- 6. CÓMO FUNCIONA -->
+<!-- 6. CÓMO FUNCIONA (es una secuencia real: va numerada) -->
 <app-section-wrapper sectionId="como-funciona" extraClass="py-20 lg:py-28 bg-[var(--color-bg-alt)]">
-  <div class="text-center mb-14">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Cómo funciona</p>
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
-      De la falla a la solución, sin vueltas.
-    </h2>
-  </div>
-  <div class="relative">
-  <div class="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-[var(--color-border)] lg:block" aria-hidden="true"></div>
-  <ol class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+  <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] max-w-2xl text-balance">
+    De la falla a la solución, sin vueltas.
+  </h2>
+  <ol class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
     @for (s of steps(); track s.title; let i = $index) {
-      <li class="relative text-center">
-        <span class="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-bg-alt)] text-lg font-bold text-[var(--color-accent)]">{{ i + 1 }}</span>
-        <h3 class="mt-5 text-xl font-bold text-[var(--color-text)]">{{ s.title }}</h3>
-        <p class="mt-2 text-[var(--color-text-muted)] leading-relaxed max-w-xs mx-auto">{{ s.text }}</p>
+      <li class="border-t-2 pt-6" [class]="i === 0 ? 'border-[var(--color-accent)]' : 'border-[var(--color-border)]'">
+        <span class="block text-5xl font-light tracking-tight text-[var(--color-accent)] tabular-nums">{{ i + 1 }}</span>
+        <h3 class="mt-5 text-xl font-semibold text-[var(--color-text)]">{{ s.title }}</h3>
+        <p class="mt-2 text-[var(--color-text-muted)] leading-relaxed">{{ s.text }}</p>
       </li>
     }
   </ol>
-  </div>
 </app-section-wrapper>
 
 <!-- 7. POR QUÉ SAVVYTECH -->
 <app-section-wrapper sectionId="confianza">
-  <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
-    <div class="text-center lg:text-left">
-      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Por qué SavvyTech</p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-7 order-2 lg:order-1">
+      <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] text-balance">
         Un experto que responde, no un número que nadie contesta.
       </h2>
-      <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-        SavvyTech es la línea de soporte técnico de Savvytrix Solutions: la misma empresa que hace sitios web y software para negocios en Colombia.
+      <p class="mt-5 text-lg text-[var(--color-text-muted)] leading-relaxed max-w-xl">
+        SavvyTech es la línea de soporte técnico de Savvytrix Solutions, la misma empresa que hace sitios web y software para negocios en Colombia.
       </p>
+      <dl class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-10 border-t border-[var(--color-border)]">
+        @for (t of trust; track t.title) {
+          <div class="border-b border-[var(--color-border)] py-6">
+            <dt class="flex items-center gap-3 font-semibold text-[var(--color-text)]">
+              <span class="text-[var(--color-accent)]"><app-tech-icon [name]="t.icon" [size]="20" /></span>{{ t.title }}
+            </dt>
+            <dd class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ t.text }}</dd>
+          </div>
+        }
+      </dl>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      @for (t of trust; track t.title) {
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
-          <span class="text-[var(--color-accent)]"><app-tech-icon [name]="t.icon" [size]="26" /></span>
-          <h3 class="mt-3 text-lg font-bold text-[var(--color-text)]">{{ t.title }}</h3>
-          <p class="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">{{ t.text }}</p>
-        </div>
-      }
-    </div>
+    <figure class="lg:col-span-5 order-1 lg:order-2 relative overflow-hidden rounded-[2rem] bg-[var(--color-bg-alt)] aspect-[4/3] lg:aspect-[4/5]">
+      <img [src]="img('hands', 620, 775)" [attr.srcset]="srcset('hands', 620, 775)" width="620" height="775"
+        alt="Manos de un técnico trabajando sobre la tarjeta de un computador portátil" loading="lazy" decoding="async"
+        class="absolute inset-0 h-full w-full object-cover" />
+    </figure>
   </div>
 </app-section-wrapper>
 
 <!-- 8. COBERTURA -->
 <app-section-wrapper sectionId="cobertura" extraClass="py-20 lg:py-24 bg-[var(--color-bg-alt)]">
-  <div class="mx-auto max-w-4xl text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Cobertura</p>
-    <h2 class="text-3xl sm:text-4xl font-bold text-[var(--color-text)] leading-tight text-balance">
-      Te atendemos estés donde estés.
-    </h2>
-    <p class="mt-4 text-[var(--color-text-muted)] text-balance">
-      Todo el soporte es remoto: entramos a tu equipo con tu permiso, por videollamada o por llamada. Te atendemos en:
-    </p>
-    <ul class="mt-8 flex flex-wrap justify-center gap-3">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="tech-title text-3xl sm:text-4xl text-[var(--color-text)] text-balance">Te atendemos estés donde estés.</h2>
+      <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
+        Todo el soporte es remoto: entramos a tu equipo con tu permiso, por videollamada o por llamada.
+      </p>
+    </div>
+    <ul class="lg:col-span-8 flex flex-wrap gap-x-7 gap-y-3 self-center">
       @for (c of coverage; track c) {
-        <li class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-2 text-sm font-medium text-[var(--color-text)]">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--color-accent)]" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          {{ c }}
-        </li>
+        <li class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--color-text)]">{{ c }}<span class="text-[var(--color-accent)]" aria-hidden="true">.</span></li>
       }
     </ul>
   </div>
@@ -206,17 +209,17 @@
 
 <!-- 9. PARTE DE LA FAMILIA SAVVYTRIX -->
 <app-section-wrapper sectionId="familia" extraClass="py-16 lg:py-20">
-  <div class="mx-auto max-w-5xl rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 items-center">
-    <div>
-      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Parte de la familia Savvytrix</p>
-      <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-text)] leading-tight text-balance">Tecnología para tu casa y para tu negocio.</h2>
-      <a href="https://savvytrix.com/" class="mt-5 inline-flex font-semibold text-[var(--color-accent)] hover:underline">Conocer Savvytrix Solutions &rarr;</a>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[var(--color-border)] pb-10">
+    <div class="lg:col-span-5">
+      <p class="text-sm font-medium text-[var(--color-text-muted)]">Parte de la familia Savvytrix</p>
+      <h2 class="tech-title mt-3 text-2xl sm:text-3xl text-[var(--color-text)] text-balance">Tecnología para tu casa y para tu negocio.</h2>
+      <a href="https://savvytrix.com/" class="mt-5 inline-flex font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">Conocer Savvytrix Solutions</a>
     </div>
-    <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
       @for (f of family; track f.name) {
         <li>
-          <a [href]="f.url" target="_blank" rel="noopener" class="block h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-colors hover:border-[var(--color-accent)]">
-            <p class="font-bold text-[var(--color-text)]">{{ f.name }}</p>
+          <a [href]="f.url" target="_blank" rel="noopener" class="group block border-t border-[var(--color-border)] pt-4 hover:border-[var(--color-accent)]">
+            <p class="font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">{{ f.name }}</p>
             <p class="mt-1 text-sm text-[var(--color-text-muted)]">{{ f.text }}</p>
           </a>
         </li>
@@ -226,20 +229,27 @@
 </app-section-wrapper>
 
 <!-- 10. PREGUNTAS FRECUENTES -->
-<app-section-wrapper sectionId="preguntas" extraClass="py-20 lg:py-28 bg-[var(--color-bg-alt)]">
-  <div class="text-center mb-10">
-    <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Preguntas frecuentes</p>
-    <h2 class="text-3xl sm:text-4xl font-bold text-[var(--color-text)] leading-tight text-balance">Lo que nos preguntan antes de suscribirse.</h2>
-  </div>
-  <div class="mx-auto max-w-3xl space-y-3">
-    @for (f of faqs(); track f.q) {
-      <details class="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-5">
-        <summary class="flex cursor-pointer list-none justify-between gap-4 font-semibold text-[var(--color-text)]">
-          {{ f.q }}<span class="text-xl leading-none text-[var(--color-accent)] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">{{ f.a }}</p>
-      </details>
-    }
+<app-section-wrapper sectionId="preguntas" extraClass="py-20 lg:py-28">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="tech-title text-3xl sm:text-4xl text-[var(--color-text)] text-balance">Lo que nos preguntan antes de suscribirse.</h2>
+      <p class="mt-4 text-[var(--color-text-muted)]">
+        ¿Tienes otra duda? <a [href]="cta.waUrl()" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4">Pregúntanos por WhatsApp</a>.
+      </p>
+    </div>
+    <div class="lg:col-span-8 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+      @for (f of faqs(); track f.q) {
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-[var(--color-text)]">
+            {{ f.q }}
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-transform group-open:rotate-45" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="mt-3 max-w-2xl leading-relaxed text-[var(--color-text-muted)]">{{ f.a }}</p>
+        </details>
+      }
+    </div>
   </div>
 </app-section-wrapper>
 
@@ -247,20 +257,25 @@
 <app-cta-strip title="¿Algo te está fallando hoy?" text="Escríbenos y lo revisamos en remoto, con o sin plan." cta="Pedir ayuda" />
 <app-contact />
 
-<section class="relative py-20 lg:py-28 overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-accent)] to-[var(--color-primary-light,var(--color-primary))] opacity-90" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight text-balance">{{ closing().title }}</h2>
-    <p class="text-lg text-white/85 mb-10">{{ closing().text }}</p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a [href]="cta.waUrl()" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold bg-white text-[var(--color-primary)] rounded-xl hover:scale-[1.02] active:scale-[0.97] transition-all duration-150">
-        WhatsApp 310 722 9760
-      </a>
-      <a href="#planes"
-        class="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold border-2 border-white/40 text-white rounded-xl hover:bg-white/10 active:scale-[0.97] transition-all duration-150">
-        Ver planes
-      </a>
+<section class="relative overflow-hidden bg-neutral-950 py-24 lg:py-32">
+  <img [src]="img('closing', 1600, 900)" [attr.srcset]="img('closing', 800, 600) + ' 800w, ' + img('closing', 1600, 900) + ' 1600w'" sizes="100vw"
+    width="1600" height="900" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-60" />
+  <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl">
+      <h2 class="tech-title text-3xl sm:text-4xl lg:text-5xl text-white text-balance">{{ closing().title }}</h2>
+      <p class="mt-5 text-lg text-white/75 leading-relaxed">{{ closing().text }}</p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-3">
+        <a [href]="cta.waUrl()" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-base font-semibold text-neutral-900 transition-transform hover:scale-[1.02] active:scale-[0.97]">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path [attr.d]="waPath"/></svg>
+          WhatsApp 310 722 9760
+        </a>
+        <a href="#planes"
+          class="inline-flex items-center justify-center rounded-xl border border-white/30 px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 active:scale-[0.97]">
+          Ver planes
+        </a>
+      </div>
     </div>
   </div>
 </section>

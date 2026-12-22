@@ -24,76 +24,80 @@ import {
   standalone: true,
   imports: [SectionWrapperComponent, FormsModule],
   template: `
-    <app-section-wrapper sectionId="planes" extraClass="relative py-20 lg:py-28 bg-[var(--color-bg-alt)] overflow-hidden">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--color-accent)]/12 to-transparent" aria-hidden="true"></div>
-
-      <div class="relative text-center mb-14">
-        <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">{{ texts().eyebrow }}</p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance max-w-3xl mx-auto">
-          {{ texts().title }}
-        </h2>
-        <p class="mt-4 text-[var(--color-text-muted)] max-w-2xl mx-auto text-balance">{{ texts().intro }}</p>
+    <app-section-wrapper sectionId="planes" extraClass="relative py-20 lg:py-28 bg-[var(--color-bg)]">
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 lg:items-end mb-14">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-[var(--color-accent)]">{{ texts().eyebrow }}</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--color-text)] text-balance">
+            {{ texts().title }}
+          </h2>
+        </div>
+        <p class="lg:col-span-5 text-lg text-[var(--color-text-muted)] leading-relaxed">{{ texts().intro }}</p>
       </div>
 
-      <div class="relative grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-5 items-stretch">
+      <div class="relative grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
         @for (p of plans(); track p.slug) {
-          <article class="relative flex flex-col rounded-3xl border bg-[var(--color-card-bg)] p-7 transition-shadow"
+          <article class="relative flex flex-col rounded-[1.75rem] p-7 lg:p-8"
             [class]="p.featured
-              ? 'border-[var(--color-accent)] shadow-[0_24px_60px_-24px_rgba(5,150,105,0.55)] ring-1 ring-[var(--color-accent)] xl:-my-3 xl:py-10'
-              : 'border-[var(--color-border)]'">
-            @if (p.badge) {
-              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--color-accent)] px-4 py-1.5 text-xs font-bold text-white shadow-md">{{ p.badge }}</span>
-            }
-            <h3 class="text-2xl font-bold text-[var(--color-text)]">{{ p.name }}</h3>
-            <p class="mt-1 text-sm text-[var(--color-text-muted)]">{{ p.audience }}</p>
-
-            <div class="mt-6 min-h-[5.25rem]">
-              @if (p.price) {
-                <p class="flex items-baseline gap-1.5">
-                  <span class="text-4xl font-bold tracking-tight text-[var(--color-text)]">{{ p.price }}</span>
-                  <span class="text-sm text-[var(--color-text-muted)]">{{ p.priceNote }}</span>
-                </p>
-              } @else {
-                <p class="text-3xl font-bold tracking-tight text-[var(--color-text)]">A tu medida</p>
-                <p class="mt-1 text-sm text-[var(--color-text-muted)]">{{ p.priceNote }}</p>
+              ? 'bg-[var(--color-text)] text-[var(--color-bg)] shadow-[0_30px_70px_-30px_rgba(0,0,0,0.45)]'
+              : 'border border-[var(--color-border)] bg-[var(--color-card-bg)] text-[var(--color-text)]'">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight">{{ p.name }}</h3>
+                <p class="mt-1 text-sm opacity-65">{{ p.audience }}</p>
+              </div>
+              @if (p.badge) {
+                <span class="whitespace-nowrap rounded-full bg-[var(--color-accent)] px-3 py-1 text-xs font-semibold text-white">{{ p.badge }}</span>
               }
             </div>
 
-            <ul class="mt-6 space-y-3 flex-1">
+            <div class="mt-8 min-h-[4.75rem] border-b pb-7" [class]="p.featured ? 'border-current/15' : 'border-[var(--color-border)]'">
+              @if (p.price) {
+                <p class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-[2.5rem] font-semibold leading-none tracking-[-0.04em] tabular-nums">{{ p.price }}</span>
+                  <span class="whitespace-nowrap text-sm opacity-65">{{ p.priceNote }}</span>
+                </p>
+              } @else {
+                <p class="text-[2rem] font-semibold leading-none tracking-[-0.03em]">A tu medida</p>
+                <p class="mt-2 text-sm opacity-65">{{ p.priceNote }}</p>
+              }
+            </div>
+
+            <ul class="mt-7 space-y-3.5 flex-1">
               @for (h of p.highlights; track h) {
-                <li class="flex items-start gap-2.5 text-sm text-[var(--color-text)]">
+                <li class="flex items-start gap-3 text-sm leading-snug">
                   <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                  {{ h }}
+                  <span [class.opacity-85]="p.featured">{{ h }}</span>
                 </li>
               }
             </ul>
 
             <button type="button" (click)="open(p)"
-              class="mt-8 inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-sm font-semibold transition-all active:scale-[0.97] cursor-pointer"
+              class="mt-9 inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-sm font-semibold transition-all active:scale-[0.97] cursor-pointer"
               [class]="p.featured
-                ? 'bg-[var(--color-accent)] text-white hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,201,167,0.3)]'
-                : 'bg-[var(--color-text)] text-[var(--color-bg)] hover:opacity-90'">
+                ? 'bg-[var(--color-accent)] text-white hover:brightness-110'
+                : 'border border-[var(--color-text)]/20 text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]'">
               {{ p.price ? 'Suscribirme' : 'Cotizar' }}
             </button>
             <a [href]="waFor(p)" target="_blank" rel="noopener noreferrer"
-              class="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-2 text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+              class="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-2 whitespace-nowrap text-sm font-medium opacity-65 hover:opacity-100">
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
-              o pregúntalo por WhatsApp
+              Preguntar por WhatsApp
             </a>
           </article>
         }
       </div>
 
       @if (texts().note) {
-        <p class="relative mt-8 text-center text-sm text-[var(--color-text-muted)]">{{ texts().note }}</p>
+        <p class="relative mt-8 text-sm text-[var(--color-text-muted)]">{{ texts().note }}</p>
       }
 
       <!-- Tabla comparativa -->
       @if (rows().length) {
         <div class="relative mt-16">
-          <h3 class="text-center text-2xl sm:text-3xl font-bold text-[var(--color-text)]">{{ texts().compareTitle }}</h3>
-          <p class="mt-2 text-center text-sm text-[var(--color-text-muted)] sm:hidden">Desliza la tabla para ver todos los planes.</p>
-          <div class="mt-8 overflow-x-auto rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)]">
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-text)]">{{ texts().compareTitle }}</h3>
+          <p class="mt-2 text-sm text-[var(--color-text-muted)] sm:hidden">Desliza la tabla para ver todos los planes.</p>
+          <div class="mt-8 overflow-x-auto rounded-[1.75rem] border border-[var(--color-border)] bg-[var(--color-card-bg)]">
             <table class="w-full min-w-[680px] border-collapse text-sm">
               <caption class="sr-only">Comparación de los planes de SavvyTech</caption>
               <thead>
@@ -102,7 +106,7 @@ import {
                   @for (p of plans(); track p.slug) {
                     <th scope="col" class="px-4 py-5 text-center align-bottom"
                       [class.bg-[var(--color-accent)]/8]="p.featured">
-                      <span class="block text-base font-bold text-[var(--color-text)]">{{ p.name }}</span>
+                      <span class="block text-base font-semibold text-[var(--color-text)]">{{ p.name }}</span>
                       <span class="block text-xs font-medium text-[var(--color-text-muted)]">{{ p.price ? p.price + ' ' + p.priceNote : 'A tu medida' }}</span>
                     </th>
                   }
@@ -149,7 +153,7 @@ import {
         <div class="p-6 sm:p-8">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">{{ p.price ? 'Suscripción' : 'Cotización empresarial' }}</p>
+              <p class="text-sm font-medium text-[var(--color-accent)]">{{ p.price ? 'Suscripción' : 'Cotización empresarial' }}</p>
               <h3 id="tech-dlg-title" class="mt-1 text-2xl font-bold">Plan {{ p.name }}</h3>
               <p class="text-sm text-[var(--color-text-muted)]">{{ p.price ? p.price + ' ' + p.priceNote : p.priceNote }}</p>
             </div>

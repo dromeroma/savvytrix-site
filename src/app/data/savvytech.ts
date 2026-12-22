@@ -236,3 +236,44 @@ export const TECH_NEEDS = [
   'Plan Empresarial (varias sedes)',
   'Otro',
 ];
+
+/**
+ * Fotos reales (Unsplash, licencia libre: uso comercial sin atribución obligatoria). Se sirven
+ * desde el CDN de Unsplash, que recorta y entrega el formato más liviano (AVIF/WebP).
+ */
+export const TECH_PHOTOS = {
+  hero: 'photo-1510519138101-570d1dca3d66',
+  closing: 'photo-1590212151175-e58edd96185b',
+  pc: 'photo-1705494833979-9377fbdee229',
+  printer: 'photo-1650094980833-7373de26feb6',
+  starlink: 'photo-1756573346001-6c3ab30e837b',
+  camera: 'photo-1585206031650-9e9a7c87dcfe',
+  cables: 'photo-1698668975271-2ba9a323be6b',
+  tv: 'photo-1567690187548-f07b1d7bf5a9',
+  chip: 'photo-1591799264318-7e6ef8ddb7ea',
+  call: 'photo-1758611974917-f7f7a58b74b0',
+  hands: 'photo-1721332154191-ba5f1534266e',
+} as const;
+
+export type TechPhoto = keyof typeof TECH_PHOTOS;
+
+/** URL del CDN de Unsplash recortada al ancho pedido (y alto, si se da). */
+export function techImg(photo: TechPhoto, w: number, h?: number): string {
+  return `https://images.unsplash.com/${TECH_PHOTOS[photo]}?auto=format&fit=crop&q=72&w=${w}${h ? `&h=${h}` : ''}`;
+}
+
+/** srcset de 1x y 2x para una foto mostrada a `w`×`h`. */
+export function techSrcset(photo: TechPhoto, w: number, h?: number): string {
+  return `${techImg(photo, w, h)} 1x, ${techImg(photo, w * 2, h ? h * 2 : undefined)} 2x`;
+}
+
+/** Servicio con foto en el mosaico (el resto va en lista). `icon` une con TECH_SERVICES. */
+export const TECH_SERVICE_PHOTOS: Partial<Record<TechIcon, TechPhoto>> = {
+  laptop: 'pc',
+  satellite: 'starlink',
+  camera: 'camera',
+  printer: 'printer',
+  wifi: 'cables',
+  router: 'tv',
+  shield: 'chip',
+};
