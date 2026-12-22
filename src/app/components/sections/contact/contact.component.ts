@@ -24,6 +24,8 @@ export class ContactComponent implements OnInit {
   private readonly data = inject(SavvyDataService);
 
   private readonly brand = inject(BrandService);
+  /** En SavvyTech la sección va más sobria (sin franja de color ni mayúsculas). */
+  readonly tech = this.brand.isTech;
 
   /** Textos del formulario según la marca (Savvytrix o SavvyTech). */
   readonly copy = computed(() =>

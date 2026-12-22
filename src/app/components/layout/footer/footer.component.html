@@ -1,3 +1,47 @@
+@if (brand.isTech()) {
+<!-- Pie de SavvyTech: claro y sencillo, a tono con la página -->
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-bg)] pt-14 pb-8 text-[var(--color-text-muted)]">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="/" class="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+          <img src="/logo.svg" alt="SavvyTech logo" width="28" height="28" class="shrink-0">
+          <span><span class="text-[var(--color-text)]">Savvy</span><span class="text-[var(--color-accent)]">Tech</span></span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed">
+          Soporte técnico remoto con plan mensual. Una marca de
+          <a href="https://savvytrix.com/" class="font-medium text-[var(--color-text)] hover:underline underline-offset-2">Savvytrix Solutions</a>.
+        </p>
+      </div>
+      <nav class="md:col-span-3" aria-label="SavvyTech">
+        <p class="text-sm font-semibold text-[var(--color-text)]">SavvyTech</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="#servicios" class="hover:text-[var(--color-text)]">Servicios</a></li>
+          <li><a href="#planes" class="hover:text-[var(--color-text)]">Planes</a></li>
+          <li><a href="#como-funciona" class="hover:text-[var(--color-text)]">Cómo funciona</a></li>
+          <li><a href="#preguntas" class="hover:text-[var(--color-text)]">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+      <div class="md:col-span-4">
+        <p class="text-sm font-semibold text-[var(--color-text)]">Contacto</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="https://wa.me/573107229760" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-text)]">WhatsApp 310 722 9760</a></li>
+          <li><a href="#cotizar" class="hover:text-[var(--color-text)]">Escribirnos</a></li>
+          <li>Atención remota en {{ techCoverage.join(', ') }}.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col gap-4 border-t border-[var(--color-border)] pt-6 text-xs md:flex-row md:items-center md:justify-between">
+      <p>&copy; {{ currentYear }} Savvytrix Solutions. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-5">
+        <a [href]="link('/privacidad')" target="_blank" class="hover:text-[var(--color-text)]">Privacidad</a>
+        <a [href]="link('/terminos')" target="_blank" class="hover:text-[var(--color-text)]">Términos</a>
+        <span class="select-none opacity-60">v{{ version }}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+} @else {
 <footer class="bg-[#0A0A0A] text-gray-300 pt-16 pb-8">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12 mb-12">
@@ -113,3 +157,4 @@
     <p class="text-[10px] text-gray-600 text-right mt-4 select-none">v{{ version }}</p>
   </div>
 </footer>
+}

@@ -1,8 +1,8 @@
-<app-section-wrapper sectionId="cotizar" extraClass="py-20 lg:py-28 bg-[var(--color-bg-alt)]">
+<app-section-wrapper sectionId="cotizar" [extraClass]="tech() ? 'py-20 lg:py-28' : 'py-20 lg:py-28 bg-[var(--color-bg-alt)]'">
   <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14 items-start">
     <div>
-      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">{{ copy().eyebrow }}</p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
+      <p class="mb-3 text-[var(--color-accent)]" [class]="tech() ? 'text-base font-semibold' : 'text-sm font-semibold uppercase tracking-widest'">{{ copy().eyebrow }}</p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl text-[var(--color-text)] text-balance" [class]="tech() ? 'font-semibold tracking-[-0.03em] leading-[1.08]' : 'font-bold leading-tight'">
         {{ copy().title }}
       </h2>
       <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
@@ -22,7 +22,7 @@
       </a>
     </div>
 
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6 sm:p-8">
+    <div class="p-6 sm:p-8" [class]="tech() ? 'rounded-[1.75rem] bg-[var(--color-bg-alt)]' : 'rounded-3xl border border-[var(--color-border)] bg-[var(--color-card-bg)]'">
       @if (sent()) {
         <div class="py-10 text-center" data-sent>
           <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)]">

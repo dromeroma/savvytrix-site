@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 import { SectionWrapperComponent } from '../../components/shared/section-wrapper/section-wrapper.component';
-import { CtaStripComponent } from '../../components/shared/cta-strip/cta-strip.component';
 import { ContactComponent } from '../../components/sections/contact/contact.component';
 import { ButtonComponent } from '../../components/ui/button/button.component';
 import { SavvyDataService } from '../../services/savvy-data.service';
@@ -30,14 +29,14 @@ import {
 } from '../../data/savvytech';
 
 /** Mosaico de servicios con foto: orden, tamaño en la grilla de 4 columnas y descripción de la foto. */
-const TILE_LAYOUT: { icon: TechIcon; span: string; big?: boolean; alt: string }[] = [
-  { icon: 'laptop', span: 'sm:col-span-2 lg:col-span-2 lg:row-span-2', big: true, alt: 'Computador portátil abierto por dentro, con ventiladores y tarjeta a la vista' },
-  { icon: 'satellite', span: 'sm:col-span-2 lg:col-span-2', alt: 'Antena de internet satelital Starlink instalada sobre una roca' },
-  { icon: 'camera', span: '', alt: 'Cámara de seguridad instalada en una fachada moderna' },
-  { icon: 'printer', span: '', alt: 'Impresora multifuncional sobre un mueble' },
-  { icon: 'wifi', span: 'sm:col-span-2 lg:col-span-2', alt: 'Equipos de red en un rack con los cables organizados' },
-  { icon: 'router', span: '', alt: 'Televisor inteligente instalado en la pared de una sala' },
-  { icon: 'shield', span: '', alt: 'Procesador montado en la tarjeta madre de un computador' },
+const TILE_LAYOUT: { icon: TechIcon; big?: boolean; alt: string }[] = [
+  { icon: 'laptop', big: true, alt: 'Computador portátil abierto por dentro, con ventiladores y tarjeta a la vista' },
+  { icon: 'satellite', alt: 'Antena de internet satelital Starlink instalada sobre una roca' },
+  { icon: 'camera', alt: 'Cámara de seguridad instalada en una fachada moderna' },
+  { icon: 'printer', alt: 'Impresora multifuncional sobre un mueble' },
+  { icon: 'wifi', alt: 'Equipos de red en un rack con los cables organizados' },
+  { icon: 'router', alt: 'Televisor inteligente instalado en la pared de una sala' },
+  { icon: 'shield', alt: 'Procesador montado en la tarjeta madre de un computador' },
 ];
 
 /**
@@ -48,7 +47,7 @@ const TILE_LAYOUT: { icon: TechIcon; span: string; big?: boolean; alt: string }[
 @Component({
   selector: 'app-tech',
   standalone: true,
-  imports: [SectionWrapperComponent, CtaStripComponent, ContactComponent, ButtonComponent, TechIconComponent, TechPlansComponent],
+  imports: [SectionWrapperComponent, ContactComponent, ButtonComponent, TechIconComponent, TechPlansComponent],
   templateUrl: './tech.component.html',
   styles: `
     /* Titulares: Inter apretado y en peso medio, sin negrilla gruesa (más sobrio). */
@@ -80,8 +79,7 @@ export class TechComponent {
     const photo = TECH_SERVICE_PHOTOS[l.icon] as TechPhoto;
     if (!s || !photo) return [];
     const big = !!l.big;
-    const wide = l.span.includes('lg:col-span-2');
-    return [{ ...s, photo, span: l.span, big, alt: l.alt, w: wide ? 640 : 320, h: big ? 520 : 260 }];
+    return [{ ...s, photo, big, alt: l.alt, w: big ? 760 : 480, h: big ? 560 : 300 }];
   });
   readonly moreServices = TECH_SERVICES.filter((s) => !TILE_LAYOUT.some((l) => l.icon === s.icon));
   readonly benefits = TECH_BENEFITS.map((b, i) => ({ ...b, icon: ['calm', 'bolt', 'wrench', 'tag'][i] ?? 'calm' }));

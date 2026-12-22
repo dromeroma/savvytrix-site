@@ -243,7 +243,7 @@ export const TECH_NEEDS = [
  */
 export const TECH_PHOTOS = {
   hero: 'photo-1713947505684-25b9bf8d544f',
-  closing: 'photo-1510519138101-570d1dca3d66',
+  closing: 'photo-1758687126549-3bfd368e59a8',
   pc: 'photo-1705494833979-9377fbdee229',
   printer: 'photo-1650094980833-7373de26feb6',
   starlink: 'photo-1756573346001-6c3ab30e837b',
