@@ -242,8 +242,8 @@ export const TECH_NEEDS = [
  * desde el CDN de Unsplash, que recorta y entrega el formato más liviano (AVIF/WebP).
  */
 export const TECH_PHOTOS = {
-  hero: 'photo-1510519138101-570d1dca3d66',
-  closing: 'photo-1590212151175-e58edd96185b',
+  hero: 'photo-1713947505684-25b9bf8d544f',
+  closing: 'photo-1510519138101-570d1dca3d66',
   pc: 'photo-1705494833979-9377fbdee229',
   printer: 'photo-1650094980833-7373de26feb6',
   starlink: 'photo-1756573346001-6c3ab30e837b',

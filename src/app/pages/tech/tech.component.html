@@ -1,11 +1,10 @@
-<!-- 1. HERO: el texto a la izquierda y una foto real a la derecha -->
+<!-- 1. HERO: foto luminosa de alguien tranquilo porque todo le funciona, con dos avisos flotando -->
 <section id="hero" class="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32 pb-16 lg:pb-24">
-  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-    <div class="lg:col-span-6">
-      <p class="text-sm font-medium text-[var(--color-text-muted)]">{{ hero().eyebrow }}</p>
-      <h1 class="tech-display mt-5 text-[2.5rem] sm:text-5xl xl:text-[3.75rem] text-[var(--color-text)] text-balance">
-        {{ hero().titleTop }}
-        <span class="block mt-3 text-[var(--color-text-muted)]">{{ hero().titleMain }}</span>
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+    <div class="lg:col-span-6 xl:col-span-5">
+      <p class="text-lg font-semibold text-[var(--color-accent)]">{{ hero().titleTop }}</p>
+      <h1 class="tech-display mt-4 text-[2.9rem] sm:text-6xl xl:text-[4.6rem] text-[var(--color-text)] text-balance">
+        {{ hero().titleMain }}
       </h1>
       <p class="mt-7 text-lg text-[var(--color-text-muted)] max-w-xl leading-relaxed">
         {{ hero().subtitle }}
@@ -17,36 +16,38 @@
         </app-button>
         <app-button variant="outline" size="lg" href="#planes">{{ hero().ctaLabel }}</app-button>
       </div>
-      <dl class="mt-12 hidden sm:grid grid-cols-3 max-w-xl border-t border-[var(--color-border)] pt-6 text-sm">
-        <div class="pr-4">
-          <dt class="text-[var(--color-text-muted)]">Planes desde</dt>
-          <dd class="mt-1 font-semibold text-[var(--color-text)]">$25.000 al mes</dd>
-        </div>
-        <div class="border-l border-[var(--color-border)] px-4">
-          <dt class="text-[var(--color-text-muted)]">Atención</dt>
-          <dd class="mt-1 font-semibold text-[var(--color-text)]">Remota y por llamada</dd>
-        </div>
-        <div class="border-l border-[var(--color-border)] pl-4">
-          <dt class="text-[var(--color-text-muted)]">Canal</dt>
-          <dd class="mt-1 font-semibold text-[var(--color-text)]">WhatsApp</dd>
-        </div>
-      </dl>
+      <p class="mt-8 text-sm text-[var(--color-text-muted)]">
+        Planes desde <span class="font-semibold text-[var(--color-text)]">$25.000 al mes</span>. Atención remota, por videollamada o por llamada.
+      </p>
     </div>
 
-    <div class="lg:col-span-6">
-      <figure class="relative overflow-hidden rounded-[2rem] bg-[var(--color-bg-alt)] aspect-[4/3] lg:aspect-[4/5]">
-        <img [src]="img('hero', 760, 950)" [attr.srcset]="srcset('hero', 760, 950)" width="760" height="950"
-          alt="Escritorio con computador encendido en una oficina en penumbra"
-          fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true"></div>
-        <figcaption class="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7 flex items-center gap-3 rounded-2xl bg-black/45 px-4 py-3 text-white backdrop-blur-md ring-1 ring-white/15">
-          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping"></span>
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-          </span>
-          <span class="text-sm leading-snug"><span class="font-semibold">¿Algo falla?&nbsp;</span><span class="text-white/80">Escríbenos y lo revisamos en remoto.</span></span>
-        </figcaption>
+    <div class="lg:col-span-6 xl:col-span-7 relative">
+      <figure class="relative overflow-hidden rounded-[2rem] bg-[var(--color-bg-alt)] aspect-[5/4] sm:aspect-[4/3] lg:aspect-[1/1] xl:aspect-[7/6]">
+        <img [src]="img('hero', 840, 720)" [attr.srcset]="srcset('hero', 840, 720)" width="840" height="720"
+          alt="Mujer tranquila y sonriente frente a su computador portátil en su escritorio"
+          fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-[50%_15%]" />
       </figure>
+
+      <!-- Avisos flotantes (ilustrativos) -->
+      <div class="absolute left-3 top-5 sm:-left-6 sm:top-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.35)] ring-1 ring-black/5" aria-hidden="true">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-50 text-emerald-600"><app-tech-icon name="laptop" [size]="20" /></span>
+        <span class="leading-tight">
+          <span class="block text-sm font-semibold">Computador</span>
+          <span class="mt-0.5 flex items-center gap-1 text-xs font-medium text-emerald-600">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Optimizado
+          </span>
+        </span>
+      </div>
+      <div class="absolute right-3 bottom-5 sm:-right-4 sm:bottom-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.35)] ring-1 ring-black/5" aria-hidden="true">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path [attr.d]="waPath"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-semibold">¿Algo falla?</span>
+          <span class="mt-0.5 block text-xs text-slate-500">Lo revisamos en remoto</span>
+        </span>
+      </div>
     </div>
   </div>
 </section>
