@@ -1,16 +1,28 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
 import { APP_VERSION } from '../../../version';
 import { CITIES } from '../../../data/cities';
 import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL, WHATSAPP_URL } from '../../../config';
+import { BrandService } from '../../../services/brand.service';
+import { TECH_COVERAGE, TECH_URL } from '../../../data/savvytech';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './footer.component.html',
 })
 export class FooterComponent {
+  readonly brand = inject(BrandService);
+  readonly techCoverage = TECH_COVERAGE;
+
+  /** En tech.savvytrix.com los enlaces internos llevan a savvytrix.com. */
+  link(href: string): string {
+    return href.startsWith('/') ? this.brand.home() + href : href;
+  }
+
+  external(href: string): boolean {
+    return this.link(href).startsWith('http');
+  }
   readonly version = APP_VERSION;
   readonly currentYear = new Date().getFullYear();
   /** Páginas por ciudad (SEO local): enlazadas desde todas las páginas. */
@@ -30,6 +42,7 @@ export class FooterComponent {
     { label: 'Software para negocios', href: '/soluciones/software-para-negocios' },
     { label: 'SavvyPOS', href: 'https://savvypos.com/' },
     { label: 'Savvy Wisp', href: 'https://wisp.savvytrix.com/' },
+    { label: 'SavvyTech (soporte técnico)', href: `${TECH_URL}/` },
   ];
 
   readonly serviceLinks = [

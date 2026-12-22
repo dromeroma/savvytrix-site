@@ -17,7 +17,8 @@ import { SectionWrapperComponent } from '../../shared/section-wrapper/section-wr
           <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
             Savvytrix Solutions desarrolla y opera sus propias plataformas: <strong class="text-[var(--color-text)]">Savvy Sites</strong>
             para sitios y tiendas en línea, <strong class="text-[var(--color-text)]">SavvyPOS</strong> para vender y controlar tu negocio,
-            y <strong class="text-[var(--color-text)]">Savvy Wisp</strong> para que las empresas de internet cobren y administren su red.
+            <strong class="text-[var(--color-text)]">Savvy Wisp</strong> para que las empresas de internet cobren y administren su red,
+            y <strong class="text-[var(--color-text)]">SavvyTech</strong> para el soporte técnico de hogares y negocios.
             No revendemos herramientas de otros: cuando necesitas un cambio o tienes un problema, hablas
             directamente con quien lo construyó.
           </p>

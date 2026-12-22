@@ -1,8 +1,9 @@
-import { Component, signal, inject, PLATFORM_ID, afterNextRender, DestroyRef } from '@angular/core';
+import { Component, signal, inject, PLATFORM_ID, afterNextRender, DestroyRef, computed } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ThemeSwitcherComponent } from '../../ui/theme-switcher/theme-switcher.component';
 import { ButtonComponent } from '../../ui/button/button.component';
 import { CtaService } from '../../../services/cta.service';
+import { BrandService } from '../../../services/brand.service';
 
 @Component({
   selector: 'app-navbar',
@@ -17,7 +18,23 @@ export class NavbarComponent {
   isScrolled = signal(false);
   mobileMenuOpen = signal(false);
 
-  readonly navLinks = [
+  readonly brand = inject(BrandService);
+
+  /** SavvyTech tiene su propio menú (secciones de su página) y su botón principal. */
+  readonly navLinks = computed(() => (this.brand.isTech() ? this.techLinks : this.siteLinks));
+  readonly mainCta = computed(() =>
+    this.brand.isTech() ? { label: 'Ver planes', href: '#planes' } : { label: 'Cotiza tu sitio', href: '/#cotizar' },
+  );
+
+  private readonly techLinks = [
+    { label: 'Servicios', href: '#servicios' },
+    { label: 'Planes', href: '#planes' },
+    { label: 'Cómo funciona', href: '#como-funciona' },
+    { label: 'Cobertura', href: '#cobertura' },
+    { label: 'Preguntas', href: '#preguntas' },
+  ];
+
+  private readonly siteLinks = [
     { label: 'Soluciones', href: '/#soluciones' },
     { label: 'Negocios', href: '/#negocios' },
     { label: 'Desarrollos', href: '/#desarrollos' },

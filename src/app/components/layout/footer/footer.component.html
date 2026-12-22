@@ -4,11 +4,16 @@
       <!-- Brand -->
       <div class="lg:col-span-2">
         <a href="/" class="inline-flex items-center gap-2.5 text-xl font-bold mb-4">
-          <img src="logo.svg" alt="Savvytrix Solutions logo" width="28" height="28" class="shrink-0">
-          <span><span class="text-white">Savvy</span><span class="text-[#059669]">trix</span></span>
+          <img src="/logo.svg" [alt]="brand.isTech() ? 'SavvyTech logo' : 'Savvytrix Solutions logo'" width="28" height="28" class="shrink-0">
+          <span><span class="text-white">Savvy</span><span class="text-[#059669]">{{ brand.isTech() ? 'Tech' : 'trix' }}</span></span>
         </a>
         <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-          Páginas web, tiendas en línea y sistemas de venta para negocios en Colombia.
+          @if (brand.isTech()) {
+            Soporte técnico remoto con plan mensual. Una marca de
+            <a href="https://savvytrix.com/" class="text-gray-200 hover:text-white underline-offset-2 hover:underline">Savvytrix Solutions</a>.
+          } @else {
+            Páginas web, tiendas en línea y sistemas de venta para negocios en Colombia.
+          }
         </p>
         <!-- Social links -->
         <div class="flex gap-4">
@@ -43,9 +48,9 @@
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Soluciones</h4>
         <ul class="space-y-3">
-          @for (link of productLinks; track link.label) {
+          @for (l of productLinks; track l.label) {
             <li>
-              <a [href]="link.href" [attr.target]="link.href.startsWith('http') ? '_blank' : null" [attr.rel]="link.href.startsWith('http') ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ link.label }}</a>
+              <a [href]="link(l.href)" [attr.target]="external(l.href) ? '_blank' : null" [attr.rel]="external(l.href) ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ l.label }}</a>
             </li>
           }
         </ul>
@@ -55,9 +60,9 @@
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Savvytrix</h4>
         <ul class="space-y-3">
-          @for (link of serviceLinks; track link.label) {
+          @for (l of serviceLinks; track l.label) {
             <li>
-              <a [href]="link.href" [attr.target]="link.href.startsWith('http') ? '_blank' : null" [attr.rel]="link.href.startsWith('http') ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ link.label }}</a>
+              <a [href]="link(l.href)" [attr.target]="external(l.href) ? '_blank' : null" [attr.rel]="external(l.href) ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ l.label }}</a>
             </li>
           }
         </ul>
@@ -67,9 +72,9 @@
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Contacto</h4>
         <ul class="space-y-3">
-          @for (link of companyLinks; track link.label) {
+          @for (l of companyLinks; track l.label) {
             <li>
-              <a [href]="link.href" [attr.target]="link.href.startsWith('http') ? '_blank' : null" [attr.rel]="link.href.startsWith('http') ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ link.label }}</a>
+              <a [href]="link(l.href)" [attr.target]="external(l.href) ? '_blank' : null" [attr.rel]="external(l.href) ? 'noopener' : null" class="text-sm text-gray-400 hover:text-white transition-colors">{{ l.label }}</a>
             </li>
           }
         </ul>
@@ -78,9 +83,16 @@
 
     <!-- Dónde trabajamos (páginas por ciudad) -->
     <div class="border-t border-gray-800 py-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-      <span class="font-semibold text-white">Dónde trabajamos:</span>
-      @for (city of cities; track city.href) {
-        <a [href]="city.href" class="text-gray-400 hover:text-white transition-colors">{{ city.label }}</a>
+      @if (brand.isTech()) {
+        <span class="font-semibold text-white">Atención remota en:</span>
+        @for (c of techCoverage; track c) {
+          <span class="text-gray-400">{{ c }}</span>
+        }
+      } @else {
+        <span class="font-semibold text-white">Dónde trabajamos:</span>
+        @for (city of cities; track city.href) {
+          <a [href]="city.href" class="text-gray-400 hover:text-white transition-colors">{{ city.label }}</a>
+        }
       }
     </div>
 
@@ -93,8 +105,8 @@
         Hecho con amor en Colombia para toda Latinoamérica
       </p>
       <div class="flex gap-4">
-        <a routerLink="/privacidad" target="_blank" class="text-xs text-gray-400 hover:text-gray-200 transition-colors">Privacidad</a>
-        <a routerLink="/terminos" target="_blank" class="text-xs text-gray-400 hover:text-gray-200 transition-colors">Términos</a>
+        <a [href]="link('/privacidad')" target="_blank" class="text-xs text-gray-400 hover:text-gray-200 transition-colors">Privacidad</a>
+        <a [href]="link('/terminos')" target="_blank" class="text-xs text-gray-400 hover:text-gray-200 transition-colors">Términos</a>
       </div>
     </div>
 

@@ -24,6 +24,8 @@
   "send_email": [{ "name": "LEAD_MAIL" }],
   "routes": [
     { "pattern": "savvytrix.com", "custom_domain": true },
-    { "pattern": "www.savvytrix.com", "custom_domain": true }
+    { "pattern": "www.savvytrix.com", "custom_domain": true },
+    // SavvyTech: la página /tech servida en su subdominio (ver worker/index.js).
+    { "pattern": "tech.savvytrix.com", "custom_domain": true }
   ]
 }

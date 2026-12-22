@@ -1,6 +1,7 @@
 import { Component, DestroyRef, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CtaService } from '../../../services/cta.service';
+import { BrandService } from '../../../services/brand.service';
 
 /**
  * Celular: barra fija abajo con "Cotizar" y "WhatsApp" en todas las páginas, para que el
@@ -15,10 +16,10 @@ import { CtaService } from '../../../services/cta.service';
       style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom))"
       [class.translate-y-full]="hidden()" [attr.aria-hidden]="hidden() || null">
       <div class="grid grid-cols-2 gap-2.5">
-        <a href="/#cotizar" (click)="go($event)" [attr.tabindex]="hidden() ? -1 : null"
+        <a [href]="brand.isTech() ? '#planes' : '/#cotizar'" (click)="go($event)" [attr.tabindex]="hidden() ? -1 : null"
           class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] text-[15px] font-semibold text-white active:scale-[0.97]">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>
-          Cotizar
+          {{ brand.isTech() ? 'Ver planes' : 'Cotizar' }}
         </a>
         <a [href]="cta.waUrl()" target="_blank" rel="noopener noreferrer" [attr.tabindex]="hidden() ? -1 : null"
           class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-[15px] font-semibold text-[#0b2a17] active:scale-[0.97]">
@@ -31,6 +32,7 @@ import { CtaService } from '../../../services/cta.service';
 })
 export class CtaBarComponent {
   readonly cta = inject(CtaService);
+  readonly brand = inject(BrandService);
   readonly hidden = signal(false);
 
   constructor() {
@@ -56,6 +58,7 @@ export class CtaBarComponent {
   }
 
   go(ev: Event): void {
+    if (this.brand.isTech()) return; // ancla #planes de la misma página
     if (document.getElementById('cotizar')) {
       ev.preventDefault();
       this.cta.goToForm();

@@ -6,6 +6,8 @@ import { filter } from 'rxjs';
 import { WHATSAPP_URL } from '../config';
 import { NICHES } from '../data/solutions';
 import { SavvyDataService } from './savvy-data.service';
+import { BrandService } from './brand.service';
+import { TECH_WA_MESSAGE } from '../data/savvytech';
 
 const DEFAULT_WA = 'Hola, quiero información sobre los servicios de Savvytrix Solutions';
 
@@ -17,6 +19,7 @@ const DEFAULT_WA = 'Hola, quiero información sobre los servicios de Savvytrix S
 export class CtaService {
   private readonly doc = inject(DOCUMENT);
   private readonly data = inject(SavvyDataService);
+  private readonly brand = inject(BrandService);
   private readonly path = signal('/');
   /** Plan elegido en "Quiero este plan" (el formulario lo muestra y lo envía). */
   readonly plan = signal('');
@@ -32,6 +35,11 @@ export class CtaService {
   /** Mensaje de WhatsApp para la página actual. */
   readonly waMessage = computed(() => {
     const p = this.path();
+    if (this.brand.isTech()) {
+      return this.plan()
+        ? `Hola, quiero el plan ${this.plan()} de SavvyTech.`
+        : this.data.whatsappMessage() || TECH_WA_MESSAGE;
+    }
     const n = p.startsWith('/soluciones/') ? NICHES.find((x) => p === '/soluciones/' + x.slug) : null;
     if (n) return n.waMessage;
     if (this.plan()) return `Hola, quiero cotizar el plan ${this.plan()} de Savvytrix para mi negocio.`;

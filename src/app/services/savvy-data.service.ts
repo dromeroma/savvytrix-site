@@ -53,8 +53,17 @@ interface SiteData {
   offerings?: Offering[];
   content?: {
     faqs?: { q: string; a: string }[];
+    process?: { title: string; text: string }[];
     cta?: Record<string, string>;
-    pricing?: { eyebrow?: string; title?: string; intro?: string };
+    pricing?: {
+      eyebrow?: string;
+      title?: string;
+      intro?: string;
+      note?: string;
+      compareTitle?: string;
+      /** Tabla comparativa: una fila por característica, valor por slug de plan (vacío = no incluye). */
+      compare?: { label: string; values: Record<string, string> }[];
+    };
   };
 }
 
@@ -79,6 +88,16 @@ export class SavvyDataService {
     return Array.isArray(f) && f.length ? f : null;
   });
   readonly cta = computed(() => this.site()?.content?.cta ?? {});
+  /** Pasos de "Cómo funciona" (panel → Contenido → Proceso). */
+  readonly process = computed(() => {
+    const p = this.site()?.content?.process;
+    return Array.isArray(p) && p.length ? p.filter((x) => x?.title) : null;
+  });
+  /** Filas de la tabla comparativa de planes (panel → Contenido → Planes). */
+  readonly compare = computed(() => {
+    const c = this.site()?.content?.pricing?.compare;
+    return Array.isArray(c) && c.length ? c.filter((r) => r?.label) : null;
+  });
   readonly pricingTexts = computed(() => this.site()?.content?.pricing ?? {});
   /** Planes = servicios del panel que tienen precio o "A tu medida". */
   readonly plans = computed(() => {

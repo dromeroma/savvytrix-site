@@ -1,27 +1,20 @@
 <app-section-wrapper sectionId="cotizar" extraClass="py-20 lg:py-28 bg-[var(--color-bg-alt)]">
   <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14 items-start">
     <div>
-      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">Cotiza sin compromiso</p>
+      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3">{{ copy().eyebrow }}</p>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-text)] leading-tight text-balance">
-        Cuéntanos qué necesitas y te enviamos tu cotización.
+        {{ copy().title }}
       </h2>
       <p class="mt-4 text-[var(--color-text-muted)] leading-relaxed">
-        Ajustamos la propuesta a tu negocio y a tu presupuesto. Si prefieres empezar por algo más
-        sencillo, también lo hacemos.
+        {{ copy().intro }}
       </p>
       <ul class="mt-8 space-y-4">
-        <li class="flex items-start gap-3 text-[var(--color-text)]">
-          <svg class="w-5 h-5 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>Te respondemos por WhatsApp con una propuesta clara.</span>
-        </li>
-        <li class="flex items-start gap-3 text-[var(--color-text)]">
-          <svg class="w-5 h-5 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>Auditoría gratis de tu negocio en Google, si la pides.</span>
-        </li>
-        <li class="flex items-start gap-3 text-[var(--color-text)]">
-          <svg class="w-5 h-5 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>Sin letra pequeña: sabes qué incluye antes de empezar.</span>
-        </li>
+        @for (pt of copy().points; track pt) {
+          <li class="flex items-start gap-3 text-[var(--color-text)]">
+            <svg class="w-5 h-5 mt-0.5 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>{{ pt }}</span>
+          </li>
+        }
       </ul>
       <a [href]="waUrl" target="_blank" rel="noopener noreferrer"
         class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:underline">
@@ -63,8 +56,8 @@
             </label>
           </div>
           <label class="block">
-            <span class="text-sm font-medium text-[var(--color-text)]">Negocio y ciudad</span>
-            <input [(ngModel)]="form.business" name="business" placeholder="Ej.: Ferretería El Puerto, Montería"
+            <span class="text-sm font-medium text-[var(--color-text)]">{{ copy().businessLabel }}</span>
+            <input [(ngModel)]="form.business" name="business" [placeholder]="copy().businessPlaceholder"
               class="mt-1.5 h-12 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 text-[var(--color-text)] outline-none focus:border-[var(--color-accent)]" />
           </label>
           <label class="block">
@@ -76,7 +69,7 @@
           </label>
           <label class="block">
             <span class="text-sm font-medium text-[var(--color-text)]">Cuéntanos un poco más</span>
-            <textarea [(ngModel)]="form.message" name="message" rows="3" placeholder="Qué vendes, a quién y qué te gustaría lograr"
+            <textarea [(ngModel)]="form.message" name="message" rows="3" [placeholder]="copy().messagePlaceholder"
               class="mt-1.5 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-[var(--color-text)] outline-none focus:border-[var(--color-accent)]"></textarea>
           </label>
           <!-- campo trampa para robots -->
@@ -88,7 +81,7 @@
 
           <button type="submit" [disabled]="sending()"
             class="w-full rounded-xl bg-[var(--color-accent)] px-6 py-3.5 font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-60">
-            {{ sending() ? 'Enviando…' : 'Quiero mi cotización' }}
+            {{ sending() ? 'Enviando…' : copy().submit }}
           </button>
           <p class="text-center text-xs text-[var(--color-text-muted)]">Usamos tus datos solo para responderte.</p>
         </form>

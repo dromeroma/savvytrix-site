@@ -33,7 +33,7 @@ interface Product {
 
       <div class="max-w-6xl mx-auto">
         <!-- Disponibles: uno al lado del otro -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @for (p of available; track p.name) {
           <a [href]="p.url" target="_blank" rel="noopener"
             class="group flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[var(--color-accent)]">
@@ -48,7 +48,7 @@ interface Product {
               </div>
               <p class="mt-1 text-sm font-semibold text-[var(--color-accent)]">{{ p.tagline }}</p>
               <p class="mt-3 text-[var(--color-text-muted)] leading-relaxed">{{ p.text }}</p>
-              <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
                 @for (pt of p.points; track pt) {
                   <li class="flex gap-2 text-sm text-[var(--color-text)]"><span class="text-[var(--color-accent)]">&#10003;</span>{{ pt }}</li>
                 }
@@ -106,6 +106,16 @@ export class ProductsComponent {
       url: 'https://wisp.savvytrix.com/',
       host: 'wisp.savvytrix.com',
       img: 'clients/savvywisp.webp',
+    },
+    {
+      name: 'SavvyTech',
+      tagline: 'Soporte técnico remoto con plan mensual',
+      text: 'Computadores, impresoras, internet, Starlink, cámaras y redes: un experto todo el mes por WhatsApp, videollamada o llamada.',
+      points: ['Planes desde $25.000 al mes', 'Mantenimiento preventivo', 'Respuesta prioritaria', 'Cámaras, redes y Starlink', 'Hogares, negocios y empresas', 'Todo en remoto'],
+      status: 'disponible',
+      url: 'https://tech.savvytrix.com/',
+      host: 'tech.savvytrix.com',
+      img: 'clients/savvytech.webp',
     },
     {
       name: 'SavvyPay',
