@@ -61,7 +61,7 @@ interface Product {
 
         <!-- Próximamente -->
         @if (upcoming.length) {
-        <div class="mt-6 grid grid-cols-1 gap-6">
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           @for (p of upcoming; track p.name) {
             <div class="flex flex-col rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-card-bg)] p-6">
               <div class="flex items-center gap-3">
@@ -124,6 +124,14 @@ export class ProductsComponent {
       points: ['Links de pago para compartir', 'Recaudo de facturas y cuotas', 'Pagos conectados a tu sitio'],
       status: 'pronto',
       wa: `${WHATSAPP_URL}?text=${encodeURIComponent('Hola, quiero saber cuándo sale SavvyPay para cobrar en línea.')}`,
+    },
+    {
+      name: 'SavvyFlow',
+      tagline: 'Automatizaciones por WhatsApp',
+      text: 'Tu negocio trabaja solo: avisos, recordatorios y tareas repetitivas que se hacen sin que tengas que estar pendiente.',
+      points: ['Recordatorios de pago y de citas', 'Respuestas y avisos automáticos', 'Informes a partir de notas de voz y fotos', 'Conectado a SavvyPOS, Savvy Wisp y tu sitio'],
+      status: 'pronto',
+      wa: `${WHATSAPP_URL}?text=${encodeURIComponent('Hola, quiero saber cuándo sale SavvyFlow para automatizar mi negocio.')}`,
     },
   ];
 
